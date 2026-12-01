@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Silsila palette: Rodeo Dust / Antique White / Sage + logo espresso brown */
+@theme {
+  --color-rodeo: #dcae96;
+  --color-antique: #f5ebdc;
+  --color-sage: #a5b890;
+  --color-sage-deep: #6f8a57;
+  --color-espresso: #3b2414;
+  --color-cream: #fbf6ee;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-espresso);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate(0, -14px) rotate(calc(var(--r, 0deg) + 8deg)); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes sway {
+  0%, 100% { transform: rotate(var(--r, 0deg)); }
+  50% { transform: rotate(calc(var(--r, 0deg) + 6deg)) translateY(-6px); }
+}
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 22s linear infinite; }
+.animate-sway { animation: sway 5s ease-in-out infinite; }
+
+/* scroll reveal: .reveal elements fade up when .is-in is added (see Reveal in App.jsx) */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(0.22,1,0.36,1), transform .9s cubic-bezier(0.22,1,0.36,1); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
